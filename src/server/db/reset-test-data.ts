@@ -17,7 +17,7 @@
  * ledger rows: it starts the ledger over (levels go with the entries, so it stays rebuildable).
  */
 import bcrypt from "bcryptjs";
-import type mariadb from "mariadb";
+import type { Connection } from "mariadb";
 import type { PrismaClient } from "@/generated/prisma/client";
 import type { Role } from "@/generated/prisma/enums";
 import { DEFAULT_CATEGORIES } from "@/lib/categories";
@@ -64,7 +64,7 @@ export function resetRequestFromEnv(env: NodeJS.ProcessEnv = process.env): Reset
 
 /** Returns what was done: "skipped" (not asked / already done for this value / bad settings) or "reset". */
 export async function resetTestData(
-  conn: mariadb.Connection,
+  conn: Connection,
   db: PrismaClient,
   request: ResetRequest,
   log: (m: string) => void = () => {},

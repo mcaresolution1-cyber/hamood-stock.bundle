@@ -17,7 +17,8 @@ export type NavKey =
   | "users"
   | "openingStock"
   | "audit"
-  | "settings";
+  | "settings"
+  | "danger";
 /** Sidebar sections (plan ui-menu-import-categories, PU1). */
 export type NavSection = "main" | "catalog" | "admin";
 export type NavItem = { key: NavKey; href: string; section: NavSection };
@@ -43,6 +44,7 @@ const ITEMS: (NavItem & { show: (role: Role) => boolean })[] = [
   { key: "users", href: "/admin/users", section: "admin", show: (r) => can(r, "user:manage") },
   { key: "audit", href: "/admin/audit", section: "admin", show: (r) => can(r, "audit:view") },
   { key: "settings", href: "/admin/settings", section: "admin", show: (r) => can(r, "settings:manage") },
+  { key: "danger", href: "/admin/danger", section: "admin", show: (r) => can(r, "settings:manage") },
 ];
 
 export function navItemsFor(role: Role): NavItem[] {

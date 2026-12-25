@@ -20,6 +20,7 @@ describe("navItemsFor", () => {
       "users",
       "audit",
       "settings",
+      "danger",
     ]);
     expect(navItemsFor("ADMIN").filter((i) => i.section === "catalog").map((i) => i.key)).toEqual([
       "products",

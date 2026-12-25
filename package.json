@@ -16,6 +16,7 @@
     "db:deploy": "tsx scripts/migrate.ts",
     "db:seed": "tsx prisma/seed.ts",
     "db:studio": "prisma studio",
+    "db:purge": "tsx scripts/purge.ts",
     "setup:cloud": "bash scripts/cloud-setup.sh",
     "test:unit": "vitest run --project unit",
     "test:integration": "vitest run --project integration",
@@ -51,7 +52,7 @@
     "zod": "^4.6.6"
   },
   "devDependencies": {
-    "@next/swc-wasm-nodejs": "16.4.0",
+    "@next/swc-wasm-nodejs": "16.4.5",
     "@prisma/driver-adapter-utils": "7.10.0",
     "@prisma/schema-engine-wasm": "7.10.0-7.561d7b42579a2459cc8edf3788918b626c640023",
     "@tailwindcss/postcss": "^4.3.3",

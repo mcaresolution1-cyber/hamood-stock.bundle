@@ -2,7 +2,7 @@
  * Vitest globalSetup for the "integration" project: make sure the MariaDB test database exists and
  * has all migrations applied (with the same runner the server uses at start-up).
  */
-import mariadb from "mariadb";
+import mariadb, { type Connection } from "mariadb";
 import { mariadbConfig } from "@/lib/db-config";
 import { applyMigrations } from "@/server/db/migrator";
 import { migrationsFromDisk } from "../../scripts/migrate";
@@ -11,7 +11,7 @@ import { testDatabaseUrl } from "./test-db-url";
 export default async function setup() {
   const config = mariadbConfig(testDatabaseUrl());
   const dbName = config.database!;
-  let conn: mariadb.Connection;
+  let conn: Connection;
   try {
     conn = await mariadb.createConnection({ ...config, database: undefined });
   } catch (e) {
