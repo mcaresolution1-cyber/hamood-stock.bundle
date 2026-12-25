@@ -166,7 +166,8 @@
     "sections": {
       "catalog": "المنتجات",
       "admin": "الإدارة"
-    }
+    },
+    "danger": "منطقة الخطر"
   },
   "validation": {
     "required": "هذا الحقل مطلوب.",
@@ -1005,7 +1006,12 @@
       "category_activate": "إظهار فئة",
       "category_deactivate": "إخفاء فئة",
       "category_delete": "حذف فئة",
-      "system_resetTestData": "مُسحت بيانات الاختبار"
+      "system_resetTestData": "مُسحت بيانات الاختبار",
+      "danger_deactivateAccounts": "إيقاف كل الحسابات الأخرى",
+      "danger_purge": {
+        "products": "حذف كل المنتجات وسجل المخزون",
+        "warehouses": "حذف كل المستودعات وسجل المخزون"
+      }
     },
     "fields": {
       "modelCode": "رقم الموديل",
@@ -1058,7 +1064,26 @@
       "creditAmount": "الرصيد",
       "categories": "الفئات",
       "position": "الترتيب",
-      "newCategories": "فئات جديدة"
+      "newCategories": "فئات جديدة",
+      "deleted": "المحذوف",
+      "deactivated": "الموقوف",
+      "via": "عبر",
+      "activeUsers": "المستخدمون النشطون الآخرون",
+      "LineCost": "تكاليف التوريد",
+      "EntryAttachment": "روابط صور القيود",
+      "SupplierReturn": "مرتجعات الموردين",
+      "ApprovalRequest": "طلبات الموافقة",
+      "StockEntryLine": "بنود القيود",
+      "StockEntry": "قيود المخزون",
+      "Attachment": "صور القيود",
+      "StockLevel": "أرصدة المخزون",
+      "ProductCost": "سجل التكاليف",
+      "ProductReorder": "حدود إعادة الطلب",
+      "ProductCategory": "روابط فئات المنتجات",
+      "Product": "المنتجات",
+      "ProductImage": "صور المنتجات",
+      "_UserWarehouses": "تعيينات المستخدمين",
+      "Warehouse": "المستودعات"
     }
   },
   "account": {
@@ -1179,5 +1204,33 @@
     "truncated": "تم إدراج أول {count} سطر فقط — اختر فترة أقصر لعرض الباقي.",
     "footer": "حمود للطاولات — سري",
     "pageOf": "صفحة {page} من {pages}"
+  },
+  "danger": {
+    "title": "منطقة الخطر",
+    "subtitle": "حذف نهائي لمسؤولي النظام. لا يمكن التراجع عن هذه الإجراءات.",
+    "sections": {
+      "products": {
+        "title": "حذف كل المنتجات",
+        "description": "يحذف كل المنتجات وصورها وتكاليفها وحدود إعادة الطلب وأرصدة المخزون، وكل سجل المخزون (القيود والموافقات والمرتجعات). تبقى المستودعات والمستخدمون."
+      },
+      "warehouses": {
+        "title": "حذف كل المستودعات",
+        "description": "يحذف كل المستودعات وأرصدة المخزون وحدود إعادة الطلب وتعيينات المستخدمين، وكل سجل المخزون. تبقى المنتجات."
+      },
+      "accounts": {
+        "title": "إيقاف الحسابات",
+        "description": "يوقف كل المستخدمين الآخرين ويسجّل خروجهم. لا يُحذف المستخدمون، فيبقى سجل التدقيق كاملًا. تبقى أنت مسجّل الدخول."
+      }
+    },
+    "wouldRemove": "سيُحذف (الإجمالي {total})",
+    "wouldDeactivate": "سيتم إيقاف",
+    "nothing": "لا يوجد ما يحتاج إلى تنظيف.",
+    "confirmLabel": "اكتب {word} للتأكيد",
+    "working": "جارٍ التنفيذ…",
+    "deleted": "عدد السجلات المحذوفة: {count}",
+    "deactivated": "عدد الحسابات الموقوفة: {count}",
+    "errors": {
+      "confirm": "اكتب DELETE للتأكيد. لم يتغير شيء."
+    }
   }
 }

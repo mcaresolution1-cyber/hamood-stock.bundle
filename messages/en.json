@@ -166,7 +166,8 @@
     "sections": {
       "catalog": "Products",
       "admin": "Admin"
-    }
+    },
+    "danger": "Danger zone"
   },
   "validation": {
     "required": "This field is required.",
@@ -1005,7 +1006,12 @@
       "category_activate": "Category shown",
       "category_deactivate": "Category hidden",
       "category_delete": "Category deleted",
-      "system_resetTestData": "Test data cleared"
+      "system_resetTestData": "Test data cleared",
+      "danger_deactivateAccounts": "All other accounts deactivated",
+      "danger_purge": {
+        "products": "All products and stock history deleted",
+        "warehouses": "All warehouses and stock history deleted"
+      }
     },
     "fields": {
       "modelCode": "Model code",
@@ -1058,7 +1064,26 @@
       "creditAmount": "Credit",
       "categories": "Categories",
       "position": "Order",
-      "newCategories": "New categories"
+      "newCategories": "New categories",
+      "deleted": "Deleted",
+      "deactivated": "Deactivated",
+      "via": "Via",
+      "activeUsers": "Other active users",
+      "LineCost": "Delivery costs",
+      "EntryAttachment": "Entry photo links",
+      "SupplierReturn": "Supplier returns",
+      "ApprovalRequest": "Approval requests",
+      "StockEntryLine": "Entry lines",
+      "StockEntry": "Stock entries",
+      "Attachment": "Entry photos",
+      "StockLevel": "Stock levels",
+      "ProductCost": "Cost history",
+      "ProductReorder": "Reorder levels",
+      "ProductCategory": "Product category links",
+      "Product": "Products",
+      "ProductImage": "Product photos",
+      "_UserWarehouses": "User assignments",
+      "Warehouse": "Warehouses"
     }
   },
   "account": {
@@ -1179,5 +1204,33 @@
     "truncated": "Only the first {count} lines are listed — choose a shorter period for the rest.",
     "footer": "Hamood TV Stands — Confidential",
     "pageOf": "Page {page} of {pages}"
+  },
+  "danger": {
+    "title": "Danger zone",
+    "subtitle": "Permanent clean-up for admins. These actions cannot be undone.",
+    "sections": {
+      "products": {
+        "title": "Delete all products",
+        "description": "Removes every product, its photos, costs, reorder levels and stock levels, and ALL stock history (entries, approvals, returns). Warehouses and users stay."
+      },
+      "warehouses": {
+        "title": "Delete all warehouses",
+        "description": "Removes every warehouse, its stock levels, reorder levels, user assignments and ALL stock history. Products stay."
+      },
+      "accounts": {
+        "title": "Reset accounts",
+        "description": "Deactivates every other user and signs them out. Users are not deleted, so the audit log stays intact. You stay signed in."
+      }
+    },
+    "wouldRemove": "Would be deleted ({total} in total)",
+    "wouldDeactivate": "Would be deactivated",
+    "nothing": "Nothing to clean up.",
+    "confirmLabel": "Type {word} to confirm",
+    "working": "Working…",
+    "deleted": "Deleted {count} records.",
+    "deactivated": "Deactivated {count} accounts.",
+    "errors": {
+      "confirm": "Type DELETE to confirm. Nothing was changed."
+    }
   }
 }

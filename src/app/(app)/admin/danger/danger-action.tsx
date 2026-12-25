@@ -1,63 +1,87 @@
 "use client";
 
-import { useState, useTransition } from "react";
+import { useId, useState, useTransition } from "react";
+import { useRouter } from "next/navigation";
+import { useTranslations } from "next-intl";
+import { toast } from "sonner";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { useMessage } from "@/components/use-message";
+import { runAction } from "@/lib/run-action";
 import { runDangerAction } from "@/server/actions/danger";
 import type { PurgeWhat } from "@/server/danger/purge";
 
-type Props = {
-  what: PurgeWhat;
-  title: string;
-  description: string;
-  preview: Record<string, number>;
-};
+/** Same word in both languages; the server checks it again. */
+const CONFIRM_WORD = "DELETE";
 
 /** One clean-up: shows what it would remove, and runs only after the user types DELETE. */
-export function DangerAction({ what, title, description, preview }: Props) {
+export function DangerAction({ what, preview }: { what: PurgeWhat; preview: Record<string, number> }) {
+  const t = useTranslations("danger");
+  const tAll = useTranslations();
+  const message = useMessage();
+  const router = useRouter();
+  const inputId = useId();
   const [word, setWord] = useState("");
-  const [message, setMessage] = useState<string | null>(null);
   const [pending, startTransition] = useTransition();
-  const total = Object.values(preview).reduce((sum, n) => sum + n, 0);
+  const rows = Object.entries(preview).filter(([, n]) => n > 0);
+  const total = rows.reduce((sum, [, n]) => sum + n, 0);
+  const title = t(`sections.${what}.title`);
+
+  function label(name: string): string {
+    const key = `audit.fields.${name}` as Parameters<typeof tAll.has>[0];
+    return tAll.has(key) ? String(tAll(key as Parameters<typeof tAll>[0])) : name;
+  }
 
   function run() {
     startTransition(async () => {
-      const result = await runDangerAction(what, word);
+      // No retry: after a lost connection the admin should check the counts first.
+      const result = await runAction(() => runDangerAction(what, word));
       if (result.ok) {
-        setMessage(`Done. ${result.data.affected} row(s) affected. Reload the page to see the new counts.`);
+        toast.success(t(what === "accounts" ? "deactivated" : "deleted", { count: result.data.affected }));
         setWord("");
+        router.refresh();
       } else {
-        setMessage(`Not done: ${result.error}`);
+        toast.error(message(result.error, result.params));
       }
     });
   }
 
   return (
-    <section className="rounded-lg border border-red-300 p-4">
+    <section className="rounded-lg border border-destructive/40 p-4">
       <h2 className="font-semibold">{title}</h2>
-      <p className="mt-1 text-sm text-neutral-600">{description}</p>
-      <p className="mt-2 text-sm">
-        Would remove:{" "}
-        {Object.entries(preview)
-          .map(([table, n]) => `${table} ${n}`)
-          .join(", ")}{" "}
-        (total {total})
-      </p>
-      <div className="mt-3 flex flex-wrap items-center gap-2">
-        <input
+      <p className="mt-1 text-sm text-muted-foreground">{t(`sections.${what}.description`)}</p>
+      {total === 0 ? (
+        <p className="mt-3 text-sm">{t("nothing")}</p>
+      ) : (
+        <div className="mt-3 text-sm">
+          <p className="font-medium">{what === "accounts" ? t("wouldDeactivate") : t("wouldRemove", { total })}</p>
+          <ul className="mt-1 grid gap-x-6 sm:grid-cols-2">
+            {rows.map(([name, n]) => (
+              <li key={name} className="flex justify-between gap-4">
+                <span>{label(name)}</span>
+                <span className="tabular-nums">{n}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+      <label htmlFor={inputId} className="mt-4 block text-sm">
+        {t("confirmLabel", { word: CONFIRM_WORD })}
+      </label>
+      <div className="mt-1 flex flex-col gap-2 sm:flex-row">
+        <Input
+          id={inputId}
+          dir="ltr"
+          autoComplete="off"
           value={word}
           onChange={(e) => setWord(e.target.value)}
-          placeholder="Type DELETE to confirm"
-          className="rounded border px-2 py-1 text-sm"
+          disabled={pending}
+          className="sm:max-w-56"
         />
-        <button
-          type="button"
-          disabled={pending || word.trim() !== "DELETE"}
-          onClick={run}
-          className="rounded bg-red-600 px-3 py-1 text-sm text-white disabled:opacity-40"
-        >
-          {pending ? "Working…" : title}
-        </button>
+        <Button type="button" variant="destructive" disabled={pending || total === 0 || word.trim() !== CONFIRM_WORD} onClick={run}>
+          {pending ? t("working") : title}
+        </Button>
       </div>
-      {message ? <p className="mt-2 text-sm">{message}</p> : null}
     </section>
   );
 }

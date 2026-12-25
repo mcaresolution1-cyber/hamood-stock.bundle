@@ -17,6 +17,7 @@ import {
   PackageIcon,
   SettingsIcon,
   TagsIcon,
+  TriangleAlertIcon,
   TruckIcon,
   UsersIcon,
   WarehouseIcon,
@@ -45,6 +46,7 @@ const ICONS: Record<NavKey, LucideIcon> = {
   users: UsersIcon,
   audit: HistoryIcon,
   settings: SettingsIcon,
+  danger: TriangleAlertIcon,
 };
 
 const SECTIONS: NavSection[] = ["main", "catalog", "admin"];

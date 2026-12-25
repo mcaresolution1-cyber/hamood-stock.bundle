@@ -55,10 +55,10 @@ export async function countRows(db: Client, tables: readonly string[]): Promise<
   return counts;
 }
 
-/** What a purge would remove, without removing anything. */
-export async function previewPurge(db: Client, what: PurgeWhat): Promise<Record<string, number>> {
+/** What a purge would affect, without changing anything. `exceptUserId`: the admin who stays active. */
+export async function previewPurge(db: Client, what: PurgeWhat, exceptUserId?: string): Promise<Record<string, number>> {
   if (what === "accounts") {
-    return { "active users": await db.user.count({ where: { active: true } }) };
+    return { activeUsers: await db.user.count({ where: { active: true, id: { not: exceptUserId } } }) };
   }
   return countRows(db, tablesFor(what));
 }
