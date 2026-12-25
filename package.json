@@ -16,6 +16,7 @@
     "db:deploy": "tsx scripts/migrate.ts",
     "db:seed": "tsx prisma/seed.ts",
     "db:studio": "prisma studio",
+    "db:purge": "tsx scripts/purge.ts",
     "setup:cloud": "bash scripts/cloud-setup.sh",
     "test:unit": "vitest run --project unit",
     "test:integration": "vitest run --project integration",
@@ -36,7 +37,7 @@
     "cmdk": "^1.1.1",
     "exceljs": "^4.4.0",
     "lucide-react": "^1.53.0",
-    "mariadb": "3.5.4",
+    "mariadb": "3.4.5",
     "next": "16.4.5",
     "next-auth": "5.0.0-beta.32",
     "next-intl": "^4.14.9",
@@ -51,7 +52,7 @@
     "zod": "^4.6.6"
   },
   "devDependencies": {
-    "@next/swc-wasm-nodejs": "16.4.0",
+    "@next/swc-wasm-nodejs": "16.4.5",
     "@prisma/driver-adapter-utils": "7.10.0",
     "@prisma/schema-engine-wasm": "7.10.0-7.561d7b42579a2459cc8edf3788918b626c640023",
     "@tailwindcss/postcss": "^4.3.3",
