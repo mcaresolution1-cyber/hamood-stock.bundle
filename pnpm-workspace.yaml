@@ -7,3 +7,8 @@ ignoredBuiltDependencies:
   - "@swc/core"
   - sharp
   - unrs-resolver
+
+# @prisma/adapter-mariadb 7.10.0 pins mariadb 3.4.5, which has known security advisories (fixed by 3.5.4).
+# Keep equal to the version in package.json. Remove once the adapter ships a fixed version.
+overrides:
+  mariadb: 3.5.4

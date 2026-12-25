@@ -1,5 +1,5 @@
 /** Plan reset-test-data: one-time clearing of test data at start-up, and one test login per role. */
-import mariadb from "mariadb";
+import mariadb, { type Connection } from "mariadb";
 import bcrypt from "bcryptjs";
 import { afterAll, afterEach, beforeEach, describe, expect, it } from "vitest";
 import { mariadbConfig } from "@/lib/db-config";
@@ -10,7 +10,7 @@ import { testDatabaseUrl } from "../setup/test-db-url";
 import { makeProduct, makeUser, makeWarehouse, resetDatabase, testDb } from "../helpers/db";
 import { expectLedgerMatchesLevels } from "../helpers/ledger";
 
-let conn: mariadb.Connection;
+let conn: Connection;
 beforeEach(async () => {
   await resetDatabase();
   conn = await mariadb.createConnection(mariadbConfig(testDatabaseUrl()));
