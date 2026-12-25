@@ -121,6 +121,8 @@ through `postcss.config.mjs` (`@tailwindcss/postcss`) in both dev (Turbopack) an
 other native binary in the build needs glibc ≤ 2.17. The Next config is **`next.config.mjs` (plain JS) — never
 `next.config.ts`**: Hostinger renames the config and imports it from a wrapper to force standalone output,
 and with the WASM compiler a TypeScript config then fails (`Cannot find module '…/<hash>.next.config'`).
+It sets the `next-intl/config` alias itself — **don't use `next-intl/plugin`**: it loads `@swc/core`, whose
+native binary fails on Hostinger (docs/plans/hostinger.md H15).
 
 `pnpm install` / `pnpm db:generate` run `scripts/prisma-generate.mjs` (prisma generate with a fallback when the
 engine download is blocked) and then bundle the migrations.
