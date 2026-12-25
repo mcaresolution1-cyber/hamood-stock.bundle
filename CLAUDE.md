@@ -53,6 +53,7 @@ pnpm db:migrate       # prisma migrate dev (create a migration — needs the nat
 pnpm db:deploy        # apply pending migrations with our runner (the server also does this at start-up)
 pnpm db:seed          # idempotent seed (base data + sample products if SEED_SAMPLE_PRODUCTS=true)
 pnpm db:studio        # Prisma Studio
+pnpm db:purge         # admin clean-up, dry run unless --yes --admin=<email> (docs/plans/danger-zone.md)
 pnpm db:generate      # regenerate the Prisma client (also runs on pnpm install)
 pnpm setup:cloud      # = bash scripts/cloud-setup.sh (see below)
 pnpm test:unit        # unit tests only (no database needed)
@@ -266,6 +267,9 @@ Inside a single `db.$transaction(async (tx) => …)`:
 ### Entries are immutable
 - Saved entries are **never edited or deleted** (no `update`/`delete` on `StockEntry`/`StockEntryLine`,
   except setting `voidedAt`/`voidedById` when voiding). Mistakes are fixed by voiding and re-entering.
+  Only exceptions, both all-or-nothing and requested by the owner: the ADMIN Danger zone / `pnpm db:purge`
+  (`src/server/danger/purge.ts`, docs/plans/danger-zone.md) and `RESET_TEST_DATA` (docs/plans/reset-test-data.md).
+  Never delete ledger rows anywhere else.
 - **Void (ADMIN, or MANAGER in his warehouses — above the approval limit through a request):** in one transaction, create a reverse entry (`type: VOID`, `reason: VOID`,
   `linkedEntryId` = original, same warehouse and lines) that applies the opposite stock change (with the
   same no-negative check), and set `voidedAt`/`voidedById` on the original. An entry can be voided only once,
